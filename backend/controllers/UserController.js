@@ -1,23 +1,19 @@
 const UserModel = require("../models/User.js");
 
 const ProfileFunction = async (req, res) => {
-    try {
-        console.log(req.user) //to access user details without making db call everytime
-    res.status(200).json([
-        {
-            name: "name demo",
-            price: 1000
-        },
-        {
-            name: "name demo 1",
-            price: 1001
+    
+// console.log(req.user,"req.body");
+
+const {email,_id}= req.user;
+    try{
+        const AllUserDetails = await UserModel.find({email});
+        // console.log(AllUserDetails)
+        res.status(200).json(AllUserDetails);
+
+        }catch(error){
+            res.status(500).json({message:error});
         }
-    ])
-        
-    } catch (error) {
-        console.error(error,"profil func error");
-        
-    }
+
 }
 
 

@@ -4,8 +4,8 @@ const jwt = require("jsonwebtoken");
 const isUserAuthenticated = (req,res,next)=>{
     const auth = req.headers["authorization"];
     
-    console.log(req.user,"req.user");
-    console.log(auth,"auth")
+    // console.log(req.user,"req.user");
+    // console.log(auth,"auth")
 
     if(!auth){
         return res.status(403).json({message:"Access denied. No JWT token provided."})
